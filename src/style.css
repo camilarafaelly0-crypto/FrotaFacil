@@ -89,3 +89,19 @@
 .storefront .store-footer{display:flex;justify-content:space-between;gap:12px;padding:17px 0;border-top:1px solid #31506b;color:#91abc2;font-size:11px}
 @media(max-width:950px){.store-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.store-hero{grid-template-columns:1fr 1fr;gap:24px}.store-heading{align-items:start;flex-direction:column;gap:7px}}
 @media(max-width:620px){.cover.storefront{padding:0 16px}.store-nav{padding:15px 0}.store-nav .brand{font-size:20px}.store-nav .brand svg{width:30px}.store-tag{font-size:8px;padding:6px 8px}.store-hero{grid-template-columns:1fr;gap:25px;padding:32px 0}.storefront .store-copy h1{font-size:clamp(41px,10vw,62px)}.store-copy>p:not(.store-kicker){font-size:14px}.store-card-grid{gap:9px}.store-card{padding:13px 10px}.store-card h3{font-size:15px}.store-card p{font-size:12px}.store-example{font-size:10px}.store-caption{padding:11px;font-size:10px}.store-caption>span:last-child{font-size:10px}.storefront .store-footer{flex-direction:column;text-align:left;gap:5px}}
+.stage {
+    background: #071322;
+    color: #f0f6ff;
+}
+
+.lesson-bar h1 {
+    color: #f0f6ff;
+}
+
+.lesson-bar p:not(.kicker) {
+    color: #9eb2c9;
+}
+
+.stage .lesson-bar .kicker {
+    color: #43daf8;
+}

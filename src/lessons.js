@@ -23,7 +23,7 @@ const structSteps=[
 ];
 function insert(pos,label){
  const s=[...A], q=4, fs=[
-  F('Receber os parâmetros','A função recebe o endereço de Lista, uma posição e o veículo X (ID 105).','int insere_lista(',mem(q,s,{pos,extra:'veic = 105',incoming:'X'})),
+  F(   'Inserção ' + label,   'Chamada: insere_lista(li, ' + pos + ', veic); A posição informa onde o registro completo será inserido.',   'int insere_lista(',   mem(q,s,{     pos,     extra:'veic = 105',     incoming:'X',     expr:'insere_lista(li, ' + pos + ', veic);'   }) ),
   F('Validar a lista','li não é NULL e qtd = 4 é menor que MAX = 100.','if (li == NULL || lista_cheia(li))',mem(q,s,{pos,extra:'4 < 100',incoming:'X'})),
  ];
  let p=pos;
@@ -45,7 +45,7 @@ function insert(pos,label){
 }
 function removal(pos,label){
  const s=[...A],q=4;
- const fs=[F('Receber índice','A função recebe o ponteiro li e a posição '+pos+'.','int remove_lista(',mem(q,s,{pos,to:pos})),
+ const fs=[F(   'Remoção ' + label,   'Chamada: remove_lista(li, ' +     (pos===3 ? 'li->qtd - 1' : pos) +     '); A posição determina qual registro será removido.',   'int remove_lista(',   mem(q,s,{     pos,     to:pos,     expr:'remove_lista(li, ' +       (pos===3 ? 'li->qtd - 1' : pos) + ');'   }) ),
  F('Validar lista','A lista existe e qtd = 4 não é zero.','if (li == NULL || lista_vazia(li))',mem(q,s,{pos})),
  F('Validar posição','pos precisa estar entre 0 e qtd - 1. O índice '+pos+' é válido.','if (pos < 0 || pos >= li->qtd)',mem(q,s,{pos,to:pos,extra:'0 ≤ pos < 4'}))];
  for(let i=pos;i<q-1;i++){

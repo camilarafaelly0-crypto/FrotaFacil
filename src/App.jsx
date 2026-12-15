@@ -129,6 +129,31 @@ function MenuVisual({frame}){
  return <section className="visual-panel"><div className="panel-head"><span className="dot cyan"/><b>Fluxo do programa</b><span className="tag">Exemplo fixo</span></div><div className="visual-body"><div className={'result-node '+(frame.menu==='start'?'node-active':'')}>cria_lista()</div><div className="compile-arrow">↓</div><div className="terminal menu-terminal"><small>FROTAFÁCIL | MENU C</small>{opts.map(([n,t])=><div key={n} className={frame.menu===n||frame.menu==='menu'?'focus-menu':''}><span>{n}.</span> {t}</div>)}<div className="prompt">Opção: {frame.menu==='1'?'1':frame.menu==='0'?'0':'_'}</div></div>{frame.note2&&<div className="equation"><code className="syntax-code"><Syntax text={frame.note2}/></code></div>}<div className="compile-arrow">↓</div><div className={'result-node '+(frame.menu==='end'||frame.menu==='0'?'node-active':'')}>switch/case → TAD → menu ou free</div><p className="muted">Representação visual do fluxo de execução, sem digitação de dados reais.</p></div></section>
 }
 function Review({frame}){return <section className="visual-panel"><div className="panel-head"><span className="dot cyan"/><b>Roteiro para defesa</b><span className="tag">Grupo 5</span></div><div className="visual-body">{['Arquitetura e atributos','Memória e inserção','Remoção e busca','Relatório e menu','Conclusão coletiva'].map((v,i)=><div key={v} className={'review-row '+(frame.review===i?'node-active':'')}><span>{pad(i+1)}</span><b>{v}</b></div>)}<div className="equation">NFP = (Código + Defesa) / 2</div></div></section>}
+function Closing({frame}){
+  return (
+    <section className="closing-panel">
+      <div className="closing-card">
+        <p className="closing-kicker">FROTAFÁCIL • GRUPO 5</p>
+        <h2>{frame.closingTitle}</h2>
+        <h3>{frame.closingSubtitle}</h3>
+
+        <div className="closing-quote">
+          <p>“{frame.closingQuote}”</p>
+        </div>
+
+        <p className="closing-text">{frame.closingText}</p>
+
+        <div className="closing-thanks">
+          <span>Obrigado pela atenção!</span>
+        </div>
+
+        <footer className="closing-footer">
+          {frame.closingFooter}
+        </footer>
+      </div>
+    </section>
+  );
+}
 export default function App(){
  const [active,setActive]=useState(false),[chapter,setChapter]=useState(0),[step,setStep]=useState(0),[playing,setPlaying]=useState(false),[speed,setSpeed]=useState('2400'),[focus,setFocus]=useState(false),[reviewFile,setReviewFile]=useState('ListaVeiculo.h');
  const lesson=lessons[chapter],frame=lesson.frames[step],token=chapter+'-'+step;

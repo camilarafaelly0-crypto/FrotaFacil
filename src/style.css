@@ -105,3 +105,88 @@
 .stage .lesson-bar .kicker {
     color: #43daf8;
 }
+.closing-panel{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:520px;
+  padding:28px 10px;
+}
+
+.closing-card{
+  width:min(920px,100%);
+  background:linear-gradient(145deg,#0f2034,#132d47 55%,#103a57);
+  border:1px solid #2b6280;
+  border-radius:24px;
+  padding:42px 34px;
+  box-shadow:0 16px 40px rgba(0,0,0,.28), 0 0 26px rgba(67,218,248,.10);
+  text-align:center;
+}
+
+.closing-kicker{
+  color:#79e6fa;
+  font-size:12px;
+  letter-spacing:2px;
+  font-weight:800;
+  margin-bottom:14px;
+  text-transform:uppercase;
+}
+
+.closing-card h2{
+  font-size:44px;
+  margin:0 0 8px 0;
+  color:#f3fbff;
+}
+
+.closing-card h3{
+  font-size:20px;
+  margin:0 0 24px 0;
+  color:#9fdff2;
+  font-weight:600;
+}
+
+.closing-quote{
+  margin:22px auto;
+  padding:22px 24px;
+  border:1px solid #3b6f8e;
+  border-radius:18px;
+  background:rgba(255,255,255,.04);
+  max-width:760px;
+}
+
+.closing-quote p{
+  margin:0;
+  font-size:22px;
+  line-height:1.6;
+  color:#ffffff;
+  font-style:italic;
+}
+
+.closing-text{
+  max-width:760px;
+  margin:26px auto 18px auto;
+  font-size:17px;
+  line-height:1.8;
+  color:#dbefff;
+}
+
+.closing-thanks{
+  margin-top:20px;
+}
+
+.closing-thanks span{
+  display:inline-block;
+  padding:12px 22px;
+  border-radius:999px;
+  background:linear-gradient(120deg,#39d7f4,#1c7fd0);
+  color:#051321;
+  font-weight:800;
+  font-size:16px;
+}
+
+.closing-footer{
+  margin-top:28px;
+  color:#8db8cc;
+  font-size:13px;
+  letter-spacing:.3px;
+}

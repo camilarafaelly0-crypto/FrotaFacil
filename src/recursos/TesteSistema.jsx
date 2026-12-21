@@ -2,6 +2,20 @@ import { useEffect, useRef } from 'react';
 
 const downloads = import.meta.env.BASE_URL + 'downloads/';
 
+// Opções na ordem em que o programa em C as imprime no terminal.
+const menuPrincipal = [
+  [1, 'Cadastrar veiculo (inicio, meio ou final)'],
+  [2, 'Consultar veiculo pelo ID'],
+  [3, 'Listar toda a frota'],
+  [4, 'Alterar situacao (alugado / disponivel / manutencao)'],
+  [5, 'Relatorio de veiculos economicos'],
+  [6, 'Remover veiculo (inicio, meio, final ou ID)'],
+  [7, 'Carregar veiculos de exemplo'],
+  [8, 'Ajuda'],
+  [9, 'Consultar tamanho e estado da lista'],
+  [0, 'Sair'],
+];
+
 export function TesteSistema() {
   const titulo = useRef(null);
 
@@ -27,17 +41,27 @@ export function TesteSistema() {
                 Baixar código-fonte
               </a>
             </div>
+            <details className="ff-compilar">
+              <summary>Como compilar no Windows</summary>
+              <p>Se o navegador bloquear o executável, baixe e extraia o código-fonte. Abra o terminal na pasta com <code>main.c</code> e <code>ListaVeiculo.c</code>. Com o GCC para Windows disponível, execute estes comandos.</p>
+              <pre><code>{'gcc -std=c11 -Wall -Wextra main.c ListaVeiculo.c -o frota.exe -lm\n.\\frota.exe'}</code></pre>
+            </details>
           </div>
           <figure className="ff-terminal">
-            <figcaption>Trecho do menu do programa</figcaption>
-            <ul>
-              <li><code>1</code> Cadastrar veículo</li>
-              <li><code>2</code> Consultar veículo pelo ID</li>
-              <li><code>3</code> Listar toda a frota</li>
-              <li><code>5</code> Relatório de veículos econômicos</li>
-              <li><code>6</code> Remover veículo</li>
-              <li><code>7</code> Carregar veículos de exemplo</li>
+            <figcaption>FROTAFACIL - MENU PRINCIPAL</figcaption>
+            <div className="ff-terminal-frota">
+              <p>Frota: 0 de 100 veiculos</p>
+              <p>Disponiveis: 0 | Locados: 0 | Em manutencao: 0</p>
+            </div>
+            <ul aria-label="Opções do menu">
+              {menuPrincipal.map(([numero, descricao]) => (
+                <li key={numero}>
+                  <code>{numero} -</code>
+                  <span>{descricao}</span>
+                </li>
+              ))}
             </ul>
+            <p className="ff-terminal-prompt">Digite o numero da opcao desejada:</p>
           </figure>
         </section>
         <section className="ff-roteiro-teste" aria-labelledby="ff-roteiro-titulo">

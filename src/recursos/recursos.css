@@ -74,7 +74,7 @@
 .ff-teste-largura { max-width: 1140px; margin-inline: auto; }
 .ff-teste-hero {
   display: grid;
-  grid-template-columns: 1.1fr minmax(0, .9fr);
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
   align-items: center;
   gap: clamp(22px, 4vw, 52px);
   padding: clamp(24px, 5vw, 54px);
@@ -134,33 +134,75 @@
 .ff-botao-destaque:hover,
 .ff-botao-secundario:hover { text-decoration: underline; }
 
+.ff-compilar {
+  margin-top: 15px;
+  max-width: 46ch;
+  color: var(--ff-suave);
+  font-size: .875rem;
+}
+.ff-compilar summary {
+  color: var(--ff-destaque);
+  cursor: pointer;
+  font-weight: 750;
+}
+.ff-compilar p { margin-top: 8px; color: inherit; }
+.ff-compilar pre {
+  padding: 10px;
+  border: 1px solid var(--ff-borda);
+  border-radius: 8px;
+  background: var(--ff-terminal);
+  color: var(--ff-texto);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .ff-terminal {
   min-width: 0;
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--ff-borda);
-  border-radius: 13px;
+  border-radius: 12px;
   background: var(--ff-terminal);
+  color: var(--ff-texto);
+  font: .8125rem/1.5 Consolas, 'Cascadia Code', monospace;
 }
+:root:not([data-ff-tema]) .ff-terminal { background: #0c0e12; }
 .ff-terminal figcaption {
   padding: 11px 16px;
-  border-bottom: 1px solid var(--ff-borda);
-  background: var(--ff-relevo);
-  color: var(--ff-texto);
-  font-size: .85rem;
-  font-weight: 750;
+  border-bottom: 3px double var(--ff-borda);
+  font-weight: 800;
+}
+.ff-terminal-frota { padding: 9px 16px; }
+.ff-terminal-frota p,
+.ff-terminal .ff-terminal-prompt {
+  margin: 0;
+  color: inherit;
+  font: inherit;
 }
 .ff-terminal ul {
   display: grid;
-  gap: 9px;
+  gap: 4px;
   list-style: none;
   margin: 0;
-  padding: 18px 16px;
-  color: var(--ff-suave);
-  font: .8rem/1.4 Consolas, 'Cascadia Code', monospace;
+  padding: 10px 16px;
+  border-block: 1px dashed var(--ff-borda);
 }
-.ff-terminal li { display: flex; align-items: baseline; gap: 10px; }
-.ff-terminal li code { color: var(--ff-destaque); font-weight: 800; }
+.ff-terminal li {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px;
+}
+.ff-terminal li code { font: inherit; }
+.ff-terminal .ff-terminal-prompt { padding: 10px 16px; }
+.ff-terminal-prompt::after {
+  content: '';
+  display: inline-block;
+  width: 1px;
+  height: 1em;
+  margin-left: 5px;
+  background: currentColor;
+  vertical-align: -.15em;
+}
 
 .ff-roteiro-teste { margin-top: 28px; }
 .ff-roteiro-teste h2 { font-size: clamp(1.5rem, 3vw, 2rem); }

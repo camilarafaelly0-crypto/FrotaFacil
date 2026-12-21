@@ -182,7 +182,7 @@ export const lessons=[
   F('Validar nova situação','le_status aceita D, L ou M. Aqui escolhemos L.','le_status(&v.situacao)',mem(4,A,{pos:0,to:0,extra:"v.situacao = 'L'"})),
   F('Atribuir campo','Somente situacao do registro 101 é alterada; qtd continua 4.','li->dados[pos].situacao = v.situacao;',mem(4,A,{pos:0,to:0,extra:"D → L",override:{A:{status:'L'}}}))
  ],'D = disponível; L = locado; M = manutenção.'),
- L(   'closing',   'Encerramento',   'Encerramento',   'Finalização da apresentação do projeto',   '',   '',   'closing',   [     F(       'Conclusão da apresentação',       'Finalização do projeto FrotaFácil.',       '',       {         closingTitle: 'Encerramento',         closingSubtitle: 'Apresentação concluída com sucesso',         closingQuote: 'A programação não é apenas fazer o computador funcionar; é organizar ideias para resolver problemas.',         closingText: 'Obrigado pela atenção. Esperamos ter demonstrado, de forma clara e objetiva, a aplicação da Lista Sequencial Estática no projeto FrotaFácil.',         closingFooter: 'Grupo 5 • Estrutura de Dados I • IFPI Campus Campo Maior'       }     )   ],   'Encerramento visual da apresentação, sem exibição de código ou roteiro de defesa.' )
+ L('review','Encerramento','Defesa do projeto','Revisão, principais perguntas e código completo',h,'FULL','review',[
   F('Integrante 1','Arquitetura modular, header guards, MAX e os cinco atributos.','',{review:0}),
   F('Integrante 2','Ponteiros, malloc/free, consultas e inserção. Explique por que o shift começa no fim.','',{review:1}),
   F('Integrante 3','Remoção e busca. Mostre a diferença entre índice físico e quantidade lógica.','',{review:2}),
@@ -191,3 +191,19 @@ export const lessons=[
  ],'Defendam os algoritmos com o código aberto e os exemplos animados.')
 ];
 export const fields=structSteps;
+
+// A tela final fica depois das aulas e da revisão da apresentação.
+export const encerramento = L(
+ 'closing', 'Encerramento', 'Agradecimentos', 'Finalização da apresentação do projeto',
+ '', '', 'closing',
+ [
+  F('Conclusão da apresentação', 'Finalização do projeto FrotaFácil.', '', {
+   closingTitle: 'Encerramento',
+   closingSubtitle: 'Apresentação concluída com sucesso',
+   closingQuote: 'A programação não é apenas fazer o computador funcionar; é organizar ideias para resolver problemas.',
+   closingText: 'Esperamos ter demonstrado, de forma clara e objetiva, a aplicação da lista sequencial estática no projeto FrotaFácil.',
+   closingFooter: 'Grupo 5 · Estrutura de Dados I · IFPI Campus Campo Maior',
+  }),
+ ],
+ 'Encerramento visual da apresentação, sem exibição de código ou roteiro de defesa.'
+);

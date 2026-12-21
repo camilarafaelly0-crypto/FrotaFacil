@@ -1,0 +1,268 @@
+/* As variáveis também dão cor às páginas novas no tema Original. */
+:root {
+  --ff-esquema: dark;
+  --ff-fundo: #0a1527;
+  --ff-painel: #11213a;
+  --ff-relevo: #182e4a;
+  --ff-texto: #f2f7ff;
+  --ff-suave: #b8c9e2;
+  --ff-borda: #627e9f;
+  --ff-destaque: #92d9ff;
+  --ff-acao: #91d9ff;
+  --ff-sobre-acao: #0a2038;
+  --ff-foco: #86d8ff;
+  --ff-origem: #ffcc75;
+  --ff-positivo: #89f0c3;
+  --ff-negativo: #ffb0b5;
+  --ff-terminal: #071325;
+  --ff-c-tipo: #87e7dc;
+  --ff-c-operador: #e8bfff;
+  --ff-c-funcao: #ffdf8e;
+  --ff-c-texto: #ffbf9b;
+  --ff-c-numero: #b9efa9;
+  --ff-c-comentario: #b5ccae;
+}
+
+:root[data-ff-tema="claro"] {
+  --ff-esquema: light;
+  --ff-fundo: #f1f5fc;
+  --ff-painel: #fff;
+  --ff-relevo: #e4efff;
+  --ff-texto: #122b49;
+  --ff-suave: #405674;
+  --ff-borda: #6b839e;
+  --ff-destaque: #104b93;
+  --ff-acao: #154f9b;
+  --ff-sobre-acao: #fff;
+  --ff-foco: #124f9d;
+  --ff-origem: #794000;
+  --ff-positivo: #185b40;
+  --ff-negativo: #992838;
+  --ff-terminal: #f6f9ff;
+  --ff-c-tipo: #005a58;
+  --ff-c-operador: #6a258e;
+  --ff-c-funcao: #704106;
+  --ff-c-texto: #8b2d18;
+  --ff-c-numero: #24612c;
+  --ff-c-comentario: #405d46;
+}
+
+:root[data-ff-tema="escuro"] {
+  --ff-fundo: #090e1b;
+  --ff-painel: #141d31;
+  --ff-relevo: #22324e;
+  --ff-destaque: #adccff;
+  --ff-acao: #adcfff;
+  --ff-terminal: #060c17;
+}
+
+:root[data-ff-tema="suave"] {
+  --ff-esquema: light;
+  --ff-fundo: #f2ede2;
+  --ff-painel: #fffaf0;
+  --ff-relevo: #e8edde;
+  --ff-texto: #30271c;
+  --ff-suave: #584b3e;
+  --ff-borda: #877967;
+  --ff-destaque: #24584b;
+  --ff-acao: #24594d;
+  --ff-sobre-acao: #fff;
+  --ff-foco: #24594d;
+  --ff-origem: #71440f;
+  --ff-positivo: #285637;
+  --ff-negativo: #8b2935;
+  --ff-terminal: #faf3e5;
+  --ff-c-tipo: #165a50;
+  --ff-c-operador: #6e305e;
+  --ff-c-funcao: #684212;
+  --ff-c-texto: #8a351b;
+  --ff-c-numero: #34602f;
+  --ff-c-comentario: #465445;
+}
+
+:root[data-ff-tema="alto-contraste"] {
+  --ff-fundo: #000;
+  --ff-painel: #000;
+  --ff-relevo: #171717;
+  --ff-texto: #fff;
+  --ff-suave: #fff;
+  --ff-borda: #fff;
+  --ff-destaque: #fff16b;
+  --ff-acao: #fff16b;
+  --ff-sobre-acao: #000;
+  --ff-foco: #fff16b;
+  --ff-origem: #ffbf6e;
+  --ff-positivo: #9dff9c;
+  --ff-negativo: #ffb9c3;
+  --ff-terminal: #000;
+  --ff-c-tipo: #afffff;
+  --ff-c-operador: #f6d0ff;
+  --ff-c-funcao: #fff16b;
+  --ff-c-texto: #ffdab4;
+  --ff-c-numero: #c8ff9d;
+  --ff-c-comentario: #ddd;
+}
+
+/* Paletas para a capa e para a apresentação já existentes no projeto. */
+:root[data-ff-tema] {
+  background: var(--ff-fundo);
+  color: var(--ff-texto);
+  color-scheme: var(--ff-esquema);
+  --bg: var(--ff-fundo);
+  --panel: var(--ff-painel);
+  --border: var(--ff-borda);
+  --cyan: var(--ff-destaque);
+  --muted: var(--ff-suave);
+  --blue: var(--ff-acao);
+}
+
+:root[data-ff-tema] :is(.dashboard, .cover.storefront, .cover, .workspace, .stage) {
+  background: var(--ff-fundo);
+  color: var(--ff-texto);
+  color-scheme: var(--ff-esquema);
+}
+
+:root[data-ff-tema] :is(
+  .dashboard-sidebar, .dashboard-header, .dashboard-card, .cover-services, .service,
+  .store-card, .store-visual, .topnav, .chapters, .controls, .code-panel,
+  .visual-panel, .code-panel .panel-head, .panel-head, .step-banner, .takeaway,
+  .pointer, .counter, .variables > div, .checks > div, .attribute, .file-node,
+  .result-node, .review-row, .incoming, .record-inline, .released, .tailcell
+) {
+  background: var(--ff-painel);
+  color: var(--ff-texto);
+  border-color: var(--ff-borda);
+}
+
+:root[data-ff-tema] :is(.dashboard-hero, .dashboard-icon, .tag, .cell, .tailcell.valid) {
+  background: var(--ff-relevo);
+  color: var(--ff-texto);
+  border-color: var(--ff-borda);
+}
+
+:root[data-ff-tema] :is(
+  .dashboard-credit strong, .dashboard-welcome h1, .cover h1, .storefront .store-copy h1,
+  .storefront .store-heading h2, .store-card h3, .lesson-bar h1, .step-text h2,
+  .attribute strong, .variables strong, .vehicle-fields dd,
+  .cell-inner b, .brand, .cover .brand, .storefront .brand
+) { color: var(--ff-texto); }
+
+:root[data-ff-tema] :is(
+  .dashboard-header, .dashboard-header [aria-hidden], .dashboard-credit,
+  .dashboard-welcome h1 + p, .dashboard-services > p, .dashboard-card-description,
+  .cover-note, .cover .lead, .cover .outline-tag, .cover-actions > span, .cover-actions small,
+  .cover-stats span, .cover .brand small, .dashboard-sidebar .brand small, .storefront .brand small,
+  .art-label, .store-copy > p:not(.store-kicker), .store-heading > p, .store-card p,
+  .store-caption > span:last-child, .store-tag, .storefront .store-footer, .nav-meta b,
+  .group > p, .lesson-bar p:not(.kicker), .step-text p, .focus-mode .step-text p,
+  .step-number small, .panel-head small, .terminal > small, .pointer small, .counter small,
+  .checks small, .variables small, .attribute small, .code-foot, .code-line > span, .muted,
+  .takeaway p, .vehicle-fields dt, .cell > small, .cell em, .cell-inner span,
+  .vector-tail, .vector-title span, .vector-help, .legend, .speed
+) { color: var(--ff-suave); }
+
+:root[data-ff-tema] :is(
+  .brand span, .cover .brand span, .storefront .brand span, .dashboard-welcome em,
+  .dashboard-icon, .dashboard-card-action, .cover h1 em, .cover-stats b, .service > span,
+  .storefront .store-copy h1 em, .store-example, .store-caption, .nav-meta span, .kicker,
+  .stage .lesson-bar .kicker, .group button > span, .tag, .step-number, .live-label,
+  .text-button, .code-foot .text-button, .pointer-arrow, .counter b, .vector-title,
+  .incoming b, .record-inline b, .attr-num, .compile-arrow, .file-icon, .review-row span,
+  .prompt, .takeaway span
+) { color: var(--ff-destaque); }
+
+/* A vitrine antiga usa !important no rótulo. */
+:root[data-ff-tema] .store-kicker { color: var(--ff-destaque) !important; }
+:root[data-ff-tema] .brand svg path { stroke: var(--ff-destaque); }
+:root[data-ff-tema] .brand svg circle { fill: var(--ff-destaque); }
+
+:root[data-ff-tema] :is(.dashboard-link, .group button, .ghost, .cover .ghost, select) {
+  background: var(--ff-painel);
+  color: var(--ff-texto);
+  border-color: var(--ff-borda);
+}
+
+:root[data-ff-tema] :is(.dashboard-link, .group button, .ghost, .cover .ghost, .dashboard-card):hover {
+  background: var(--ff-relevo);
+  color: var(--ff-texto);
+  border-color: var(--ff-destaque);
+}
+
+:root[data-ff-tema] :is(
+  .dashboard-link.current, .dashboard-primary, .workspace .primary, .cover .primary
+) {
+  background: var(--ff-acao);
+  color: var(--ff-sobre-acao);
+  border-color: var(--ff-acao);
+}
+
+:root[data-ff-tema] :is(.dashboard-primary, .workspace .primary, .cover .primary):hover,
+:root[data-ff-tema] .dashboard-link.current:hover {
+  background: var(--ff-acao);
+  color: var(--ff-sobre-acao);
+  text-decoration: underline;
+}
+
+:root[data-ff-tema] :is(.group button.selected, .file-buttons .on, .node-active) {
+  background: var(--ff-relevo) !important;
+  border-color: var(--ff-destaque) !important;
+  color: var(--ff-texto);
+}
+
+:root[data-ff-tema] :is(.code-scroll, .step-code, .equation, .terminal, .cell.free) {
+  background: var(--ff-terminal);
+  color: var(--ff-texto);
+  border-color: var(--ff-borda);
+  color-scheme: var(--ff-esquema);
+}
+
+:root[data-ff-tema] :is(.cell.dest, .attribute.attr-active, .menu-terminal .focus-menu) {
+  background: var(--ff-relevo);
+  border-color: var(--ff-destaque);
+  color: var(--ff-texto);
+}
+
+:root[data-ff-tema] .cell.free .cell-inner { opacity: 1; }
+:root[data-ff-tema] .cell.origin { border-color: var(--ff-origem); }
+:root[data-ff-tema] .cell.origin em { color: var(--ff-origem); }
+:root[data-ff-tema] .cell.dest em { color: var(--ff-destaque); }
+:root[data-ff-tema] .legend .origin-dot { background: var(--ff-origem); }
+:root[data-ff-tema] .legend .dest-dot { background: var(--ff-destaque); }
+:root[data-ff-tema] .legend .valid-dot { background: var(--ff-borda); }
+:root[data-ff-tema] .legend .free-dot { border-color: var(--ff-suave); }
+:root[data-ff-tema] :is(.variables .result strong, .yes) { color: var(--ff-positivo); }
+:root[data-ff-tema] .no { color: var(--ff-negativo); }
+:root[data-ff-tema] .timeline button { background: var(--ff-borda); }
+:root[data-ff-tema] .timeline button.done { background: var(--ff-destaque); }
+:root[data-ff-tema] .code-line { color: var(--ff-texto); }
+:root[data-ff-tema] .code-line.highlight {
+  background: var(--ff-relevo);
+  border-left-color: var(--ff-origem);
+  color: var(--ff-texto);
+  box-shadow: none;
+}
+:root[data-ff-tema] .code-line.highlight > span { color: var(--ff-origem); }
+
+:root[data-ff-tema] :is(.syntax-code, .visual-panel .syntax-code) {
+  --syn-type: var(--ff-c-tipo);
+  --syn-keyword: var(--ff-c-operador);
+  --syn-function: var(--ff-c-funcao);
+  --syn-string: var(--ff-c-texto);
+  --syn-number: var(--ff-c-numero);
+  --syn-comment: var(--ff-c-comentario);
+  --syn-directive: var(--ff-c-operador);
+  --syn-constant: var(--ff-destaque);
+  --syn-identifier: var(--ff-texto);
+  --syn-field: var(--ff-destaque);
+  --syn-operator: var(--ff-c-operador);
+  --syn-punctuation: var(--ff-suave);
+}
+
+:root[data-ff-tema] .ff-recursos :is(a, button, select):focus-visible {
+  outline: 3px solid var(--ff-foco);
+  outline-offset: 3px;
+}
+
+:root[data-ff-tema="alto-contraste"] :is(.dashboard-card, .step-banner, .code-panel, .node-active) {
+  box-shadow: none;
+}

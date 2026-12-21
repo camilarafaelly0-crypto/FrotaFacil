@@ -1,5 +1,6 @@
 import {useState,useEffect,useRef} from 'react';
-import {lessons,cars,fields} from './lessons.js';
+import {lessons as aulasOriginais,encerramento,cars,fields} from './lessons.js';
+import {EncerramentoFrota} from './recursos/EncerramentoFrota.jsx';
 import h from '../c/ListaVeiculo.h?raw';
 import c from '../c/ListaVeiculo.c?raw';
 import m from '../c/main.c?raw';
@@ -19,6 +20,7 @@ function VehicleFields({vehicle}){
 }
 function vehicleAt(key,overrides){return cars[key]?{...cars[key],...overrides?.[key]}:null;}
 
+const lessons = [...aulasOriginais, encerramento];
 const groups=[...new Set(lessons.map(l=>l.group))];
 const pad=n=>String(n).padStart(2,'0');
 function Logo(){return <div className="brand"><svg viewBox="0 0 60 40" width="42" height="30" fill="none" aria-hidden="true"><path d="M3 28 10 17 22 7h18l12 10 5 11M8 28h44M15 17h30" stroke="#41e5ff" strokeWidth="3" strokeLinecap="round"/><circle cx="16" cy="30" r="5" fill="#41e5ff"/><circle cx="44" cy="30" r="5" fill="#41e5ff"/></svg><div>FROTA<span>FÁCIL</span><small>GESTÃO DE FROTAS</small></div></div>}
@@ -94,3 +96,88 @@ function Syntax({text}){
 function CodePanel({lesson,frame,reviewFile,setReviewFile}){
  const file=lesson.id==='architecture'&&source[frame.fileFocus]?frame.fileFocus:lesson.id==='review'?reviewFile:lesson.file;
  const signature=lesson.id==='architecture'||lesson.id==='review'?'FULL':frame.codeSignature||lesson.signature;
+ const {code,start}=getCode(file,signature);const lines=code.split('\n');
+ const exact=lines.findIndex(line=>line.trim()===frame.line);
+ const highlighted=exact>=0?exact:frame.line?lines.findIndex(line=>line.includes(frame.line)):-1;
+ const scroll=useRef(null),mark=useRef(null),[copyState,setCopyState]=useState("Copiar trecho");
+ useEffect(()=>{if(mark.current&&scroll.current)scroll.current.scrollTo({top:Math.max(0,mark.current.offsetTop-scroll.current.offsetTop-scroll.current.clientHeight*.35),behavior:'smooth'});else if(scroll.current)scroll.current.scrollTop=0;},[file,signature,highlighted]);
+ return <section className="code-panel"><div className="panel-head"><div className="window"><i/><i/><i/></div><div><b>{file}</b><small>CÓDIGO-FONTE C</small></div><span className="tag">C</span></div>
+ {lesson.id==='review'&&<div className="file-buttons">{Object.keys(source).map(f=><button className={reviewFile===f?'on':''} key={f} onClick={()=>setReviewFile(f)}>{f}</button>)}</div>}
+ <div className="code-scroll" ref={scroll}>{lines.map((line,i)=><div key={i} ref={i===highlighted?mark:null} className={'code-line '+(i===highlighted?'highlight':'')}><span>{start+i}</span><code className="syntax-code"><Syntax text={line||' '}/></code></div>)}</div>
+ <div className="code-foot"><span className="dot cyan"/>{highlighted>=0?'Linha '+(start+highlighted)+' em destaque': 'Arquivo de referência'}<button onClick={async()=>{try{await navigator.clipboard.writeText(code);setCopyState("Copiado!")}catch{setCopyState("Selecione o texto")}}} className="text-button">{copyState}</button></div></section>
+}
+function Memory({frame:f,token}){
+ const slots=f.slots,known=typeof f.qtd==='number';
+
+ return <section className="visual-panel"><div className="panel-head"><span className="dot cyan"/><b>Memória e variáveis</b><span className="tag">MAX = 100</span></div><div className="visual-body">
+ <div className="memory-header"><div className="pointer"><small>Lista *li</small><b>{f.pointer||'Endereço da lista'}</b></div><span className="pointer-arrow">→</span><div className="counter"><small>li-&gt;qtd</small><b key={String(f.qtd)} className="change">{f.qtd??'—'}</b></div></div>
+ <div className="variables">{[['pos',f.pos],['i',f.i],['Resultado',f.ret],['Condição / valor',f.extra]].filter(x=>x[1]!==undefined).map(([label,value])=><div key={label} className={label==='Resultado'?'result':''}><small>{label}</small><strong key={value} className="change">{label==='Condição / valor'||typeof value==='number'?<span className="syntax-code"><Syntax text={value}/></span>:value}</strong></div>)}</div>
+ {f.expr&&<div className="equation current-assignment" key={token}><code className="syntax-code"><Syntax text={f.expr}/></code></div>}{slots?<><div className="vector-title"><b>li-&gt;dados[MAX]</b><span>cada posição = struct Veiculo</span></div><div className="vector">{slots.map((key,i)=>{
+ const v=vehicleAt(key,f.override),isValid=known&&i<f.qtd,active=f.to===i,from=f.from===i;
+ return <div key={i} className={'cell '+(isValid?'valid':'free')+(active?' dest':'')+(from?' origin':'')}><small>{i}</small><div className={'cell-inner '+(active&&f.move?'moving':'')+(active&&f.write?'writing':'')} key={active&&(f.move||f.write)?token:'static'} style={{'--dx':f.from!=null?f.from%3-i%3:0,'--dy':f.from!=null?Math.floor(f.from/3)-Math.floor(i/3):0,'--dx-mobile':f.from!=null?f.from%2-i%2:0,'--dy-mobile':f.from!=null?Math.floor(f.from/2)-Math.floor(i/2):0}}>{v?<VehicleFields vehicle={v}/>:<div className="empty-record"><b>—</b><span>{known?'Sem registro válido':'Não inicializado'}</span></div>}</div><em>{from?'ORIGEM':active?'DESTINO':isValid?'válido':'fora qtd'}</em></div>})}</div>
+ <div className="vector-tail"><span>···</span><span>Índices 6–99 {f.qtd===100?'ocupados (registros não detalhados)':'fora de qtd'}</span></div>
+ <div className="legend"><span><i className="valid-dot"/> válido</span><span><i className="free-dot"/> fora de qtd</span><span><i className="origin-dot"/> origem</span><span><i className="dest-dot"/> destaque</span></div></>:<div className="released"><div>▧</div><b>{f.pointer}</b><p>Não há vetor acessível neste estado.</p></div>}
+ {f.incoming&&<div className="incoming"><b>Novo registro (veic) · 5 atributos</b><VehicleFields vehicle={vehicleAt(f.incoming,f.override)}/></div>}
+
+ <p className="vector-help">Cada célula contém os cinco campos. A atribuição entre posições copia o registro inteiro, não apenas o ID. Células fora de qtd não fazem parte da lista lógica.</p>
+ {f.check&&<div className="checks">{['situacao == D','diária <= teto'].map((v,i)=><div key={v}><small>{v}</small><b className={f.check[i]==='Verdadeiro'?'yes':f.check[i]==='Falso'?'no':''}>{f.check[i]}</b></div>)}</div>}
+ {f.output&&<div className="terminal"><small>SAÍDA DO PROGRAMA</small>{f.output.length?f.output.map((s,i)=><div key={i}>{s}</div>):<div className="muted">Aguardando saída...</div>}</div>}
+ </div></section>
+}
+function Record({frame}){return <section className="visual-panel"><div className="panel-head"><span className="dot cyan"/><b>Registro Veiculo</b><span className="tag">struct</span></div><div className="visual-body"><p className="kicker">EXEMPLO · FIAT ARGO</p><div className="record-card">{fields.map(([name,line,value,type],i)=><div key={name} className={'attribute '+(frame.field===i?'attr-active':'')+'revealed'}><span className="attr-num">{pad(i+1)}</span><div><b className="syntax-code"><Syntax text={name}/></b><small className="syntax-code"><Syntax text={type}/></small></div><strong>{value}</strong></div>)}</div><p className="muted">Os cinco atributos compõem um único registro. Atribuir uma struct a outra copia todos eles.</p></div></section>}
+function FilesVisual({frame}){return <section className="visual-panel"><div className="panel-head"><span className="dot cyan"/><b>Arquitetura do TAD</b><span className="tag">3 arquivos</span></div><div className="visual-body"><div className="architecture-flow">{[['ListaVeiculo.h','DEFINIÇÕES','MAX, structs, protótipos'],['ListaVeiculo.c','IMPLEMENTAÇÃO','Algoritmos da lista'],['main.c','PROGRAMA','Menu e chamadas']].map(([file,tag,desc])=><div className={'file-node '+(frame.fileFocus===file?'node-active':'')} key={file}><span className="file-icon">{file.endsWith('.h')?'H':'C'}</span><div><small>{tag}</small><b>{file}</b><p>{desc}</p></div></div>)}</div><div className="compile-arrow">↓ compilação + ligação</div><div className={'result-node '+(frame.fileFocus==='programa'?'node-active':'')}>FrotaFácil em C</div><p className="muted">React exibe a demonstração. Não executa o compilado C.</p></div></section>}
+function MenuVisual({frame}){
+ const opts=[['1','Inserir'],['2','Buscar'],['3','Remover'],['4','Imprimir'],['5','Relatório'],['6','Alterar status'],['0','Sair']];
+ return <section className="visual-panel"><div className="panel-head"><span className="dot cyan"/><b>Fluxo do programa</b><span className="tag">Exemplo fixo</span></div><div className="visual-body"><div className={'result-node '+(frame.menu==='start'?'node-active':'')}>cria_lista()</div><div className="compile-arrow">↓</div><div className="terminal menu-terminal"><small>FROTAFÁCIL | MENU C</small>{opts.map(([n,t])=><div key={n} className={frame.menu===n||frame.menu==='menu'?'focus-menu':''}><span>{n}.</span> {t}</div>)}<div className="prompt">Opção: {frame.menu==='1'?'1':frame.menu==='0'?'0':'_'}</div></div>{frame.note2&&<div className="equation"><code className="syntax-code"><Syntax text={frame.note2}/></code></div>}<div className="compile-arrow">↓</div><div className={'result-node '+(frame.menu==='end'||frame.menu==='0'?'node-active':'')}>switch/case → TAD → menu ou free</div><p className="muted">Representação visual do fluxo de execução, sem digitação de dados reais.</p></div></section>
+}
+function Review({frame}){return <section className="visual-panel"><div className="panel-head"><span className="dot cyan"/><b>Roteiro para defesa</b><span className="tag">Grupo 5</span></div><div className="visual-body">{['Arquitetura e atributos','Memória e inserção','Remoção e busca','Relatório e menu','Conclusão coletiva'].map((v,i)=><div key={v} className={'review-row '+(frame.review===i?'node-active':'')}><span>{pad(i+1)}</span><b>{v}</b></div>)}<div className="equation">NFP = (Código + Defesa) / 2</div></div></section>}
+export default function App(){
+ const abrirAgradecimentos = window.location.hash === '#agradecimentos';
+ const [active,setActive]=useState(abrirAgradecimentos),[chapter,setChapter]=useState(abrirAgradecimentos ? lessons.length - 1 : 0),[step,setStep]=useState(0),[playing,setPlaying]=useState(false),[speed,setSpeed]=useState('2400'),[focus,setFocus]=useState(false),[reviewFile,setReviewFile]=useState('ListaVeiculo.h');
+ const lesson=lessons[chapter],frame=lesson.frames[step],token=chapter+'-'+step;
+ const encerrando = lesson.id === encerramento.id;
+ useEffect(()=>{document.querySelector('.stage')?.scrollTo(0,0)},[chapter,active,focus]);
+ const go=(i)=>{setChapter(Math.min(lessons.length-1,Math.max(0,i)));setStep(0);setPlaying(false)};
+ const prev=()=>{if(step>0){setStep(s=>s-1);setPlaying(false)}else if(chapter>0){setChapter(chapter-1);setStep(lessons[chapter-1].frames.length-1);setPlaying(false)}};
+ const next=()=>{if(step<lesson.frames.length-1)setStep(s=>s+1);else if(chapter<lessons.length-1)go(chapter+1)};
+ const start=()=>{setActive(true);window.scrollTo(0,0)};
+ const voltarACapa = () => {
+  setActive(false);
+  setPlaying(false);
+  setFocus(false);
+  if (window.location.hash === '#agradecimentos') {
+   window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+ };
+ useEffect(()=>{if(!playing)return;if(step===lesson.frames.length-1){setPlaying(false);return;}const t=setTimeout(()=>setStep(s=>s+1),Number(speed));return ()=>clearTimeout(t)},[playing,chapter,step,speed,lesson.frames.length]);
+ useEffect(()=>{if(!active)return;const key=e=>{if(['SELECT','INPUT','BUTTON','TEXTAREA'].includes(e.target.tagName)&&e.key!=='Escape')return;if(e.key==='ArrowRight'){e.preventDefault();next()}else if(e.key==='ArrowLeft'){e.preventDefault();prev()}else if(e.key===' '&&!encerrando){e.preventDefault();if(step===lesson.frames.length-1)setStep(0);setPlaying(v=>!v)}else if(e.key==='Escape'){setFocus(false);setPlaying(false)}};window.addEventListener('keydown',key);return ()=>window.removeEventListener('keydown',key)},[active,chapter,step,lesson.frames.length,encerrando]);
+ if(!active)return <Cover start={start}/>;
+ return <div className={'workspace '+(focus?'focus-mode':'')}><header className="topnav"><Logo/><div className="nav-meta"><span>GRUPO 5</span><b>Estrutura de Dados I</b></div><div className="top-actions"><button className="ghost" onClick={voltarACapa}>⌂ Capa</button><button className="ghost" onClick={()=>setFocus(v=>!v)}>{focus?'▣ Sair do modo foco':'▣ Modo apresentação'}</button></div></header>
+ <div className="layout"><aside className="chapters"><p className="kicker">ROTEIRO TÉCNICO</p>{groups.map(g=><div className="group" key={g}><p>{g}</p>{lessons.map((l,i)=>l.group===g?<button key={l.id} className={chapter===i?'selected':''} onClick={()=>go(i)}><span>{pad(i+1)}</span>{l.title}</button>:null)}</div>)}</aside>
+ <main className="stage">
+ {encerrando ? (
+  <EncerramentoFrota
+   logo={<Logo/>}
+   mensagem={frame.closingText}
+   frase={frame.closingQuote}
+   rodape={frame.closingFooter}
+  />
+ ) : <>
+ <div className="lesson-bar"><div><p className="kicker">CAPÍTULO {pad(chapter+1)} / {lessons.length} · {lesson.group.toUpperCase()}</p><h1>{lesson.title}</h1><p>{lesson.subtitle}</p></div><select aria-label="Selecionar capítulo" value={chapter} onChange={e=>go(Number(e.target.value))}>{lessons.map((l,i)=><option key={l.id} value={i}>{pad(i+1)} · {l.title}</option>)}</select></div>
+ <div className="step-banner"><span className="step-number">{pad(step+1)}<small> / {pad(lesson.frames.length)}</small></span><div key={token} className="step-text"><h2>{frame.label}</h2><p>{frame.note}</p>{frame.line&&<code className="step-code syntax-code"><Syntax text={frame.line}/></code>}</div><span className="live-label"><i/> PASSO A PASSO</span></div>
+ <div className="two-panels"><CodePanel lesson={lesson} frame={frame} reviewFile={reviewFile} setReviewFile={setReviewFile}/>{lesson.visual==='memory'?<Memory frame={frame} token={token}/>:lesson.visual==='record'?<Record frame={frame}/>:lesson.visual==='files'?<FilesVisual frame={frame}/>:lesson.visual==='menu'?<MenuVisual frame={frame}/>:<Review frame={frame}/>}</div>
+ <div className="takeaway"><span>✦ PONTO-CHAVE</span><p>{lesson.summary}</p></div>
+ </>}
+ </main></div>
+ {encerrando ? (
+  <div className="controls">
+   <div className="controls-inner">
+    <button className="ghost" onClick={prev}>← Voltar à revisão</button>
+    <button className="primary" onClick={() => {go(0); voltarACapa();}}>Voltar à capa</button>
+   </div>
+  </div>
+ ) : (
+ <div className="controls"><div className="timeline">{lesson.frames.map((_,i)=><button title={'Etapa '+(i+1)} aria-label={'Ir à etapa '+(i+1)} key={i} className={i<=step?'done':''} onClick={()=>{setStep(i);setPlaying(false)}}/>)}</div><div className="controls-inner"><div className="control-group"><button className="ghost" title="Reiniciar o capítulo" onClick={()=>{setStep(0);setPlaying(false)}}>↺ <span>Reiniciar</span></button><button className="ghost" onClick={()=>{if(step===lesson.frames.length-1)setStep(0);setPlaying(!playing)}}>{playing?'Ⅱ Pausar':'▶︎ Reproduzir'}</button><label className="speed"><span>Velocidade</span><select aria-label="Velocidade da reprodução" value={speed} onChange={e=>setSpeed(e.target.value)}><option value="3600">0,7×</option><option value="2400">1×</option><option value="1400">1,7×</option></select></label></div><div className="control-group"><button className="ghost" disabled={chapter===0&&step===0} onClick={prev}>← Voltar</button><button className="primary" disabled={chapter===lessons.length-1&&step===lesson.frames.length-1} onClick={next}>{step===lesson.frames.length-1?'Próximo capítulo':'Próxima etapa'} →</button></div></div></div>
+ )}
+ </div>
+}

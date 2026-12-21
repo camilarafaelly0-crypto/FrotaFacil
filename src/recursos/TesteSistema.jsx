@@ -18,9 +18,9 @@ export function TesteSistema() {
             <p className="ff-rotulo">FrotaFácil · Programa em C</p>
             <h1 ref={titulo} id="ff-teste-titulo" tabIndex={-1}>Teste o sistema</h1>
             <p>Abra o FrotaFácil no terminal para cadastrar, buscar, listar e remover veículos.</p>
-            <p className="ff-plataforma">Windows 10 ou 11 · 64 bits (x64)</p>
+            <p className="ff-plataforma">Windows 10 ou 11 · Programa de 32 bits (x86)</p>
             <div className="ff-acoes">
-              <a className="ff-botao-destaque" href={downloads + 'FrotaFacil.exe'} download="FrotaFacil.exe">
+              <a className="ff-botao-destaque" href={downloads + 'FrotaFacil.exe?v=3038c464fa00'} download="frota.exe">
                 Baixar executável <span aria-hidden="true">↓</span>
               </a>
               <a className="ff-botao-secundario" href={downloads + 'FrotaFacil_Codigo_Fonte.zip'} download="FrotaFacil_Codigo_Fonte.zip">
@@ -45,7 +45,7 @@ export function TesteSistema() {
           <ol>
             <li>
               <strong>Abra o programa</strong>
-              <p>Na pasta Downloads, dê dois cliques em <code>FrotaFacil.exe</code>. Pressione Enter na tela de boas-vindas.</p>
+              <p>Na pasta Downloads, dê dois cliques em <code>frota.exe</code>. Pressione Enter na tela de boas-vindas.</p>
             </li>
             <li>
               <strong>Carregue os exemplos</strong>

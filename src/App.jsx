@@ -136,7 +136,22 @@ export default function App(){
  const [active,setActive]=useState(abrirAgradecimentos),[chapter,setChapter]=useState(abrirAgradecimentos ? lessons.length - 1 : 0),[step,setStep]=useState(0),[playing,setPlaying]=useState(false),[speed,setSpeed]=useState('2400'),[focus,setFocus]=useState(false),[reviewFile,setReviewFile]=useState('ListaVeiculo.h');
  const lesson=lessons[chapter],frame=lesson.frames[step],token=chapter+'-'+step;
  const encerrando = lesson.id === encerramento.id;
- useEffect(()=>{document.querySelector('.stage')?.scrollTo(0,0)},[chapter,active,focus]);
+ const palcoRef = useRef(null);
+ const modoRef = useRef(null);
+ const estavaEmModoApresentacao = useRef(false);
+
+ useEffect(() => {
+  palcoRef.current?.scrollTo(0, 0);
+ }, [chapter, active, focus]);
+
+ useEffect(() => {
+  if (focus) {
+   palcoRef.current?.focus({ preventScroll: true });
+  } else if (active && estavaEmModoApresentacao.current) {
+   modoRef.current?.focus({ preventScroll: true });
+  }
+  estavaEmModoApresentacao.current = focus;
+ }, [active, focus]);
  const go=(i)=>{setChapter(Math.min(lessons.length-1,Math.max(0,i)));setStep(0);setPlaying(false)};
  const prev=()=>{if(step>0){setStep(s=>s-1);setPlaying(false)}else if(chapter>0){setChapter(chapter-1);setStep(lessons[chapter-1].frames.length-1);setPlaying(false)}};
  const next=()=>{if(step<lesson.frames.length-1)setStep(s=>s+1);else if(chapter<lessons.length-1)go(chapter+1)};
@@ -150,11 +165,46 @@ export default function App(){
   }
  };
  useEffect(()=>{if(!playing)return;if(step===lesson.frames.length-1){setPlaying(false);return;}const t=setTimeout(()=>setStep(s=>s+1),Number(speed));return ()=>clearTimeout(t)},[playing,chapter,step,speed,lesson.frames.length]);
- useEffect(()=>{if(!active)return;const key=e=>{if(['SELECT','INPUT','BUTTON','TEXTAREA'].includes(e.target.tagName)&&e.key!=='Escape')return;if(e.key==='ArrowRight'){e.preventDefault();next()}else if(e.key==='ArrowLeft'){e.preventDefault();prev()}else if(e.key===' '&&!encerrando){e.preventDefault();if(step===lesson.frames.length-1)setStep(0);setPlaying(v=>!v)}else if(e.key==='Escape'){setFocus(false);setPlaying(false)}};window.addEventListener('keydown',key);return ()=>window.removeEventListener('keydown',key)},[active,chapter,step,lesson.frames.length,encerrando]);
+ const voltarAoInicio = () => { go(0); voltarACapa(); };
+ const sairDoModoApresentacao = () => {
+  setFocus(false);
+  setPlaying(false);
+ };
+
+ useEffect(() => {
+  if (!active) return;
+  const aoPressionarTecla = evento => {
+   if (evento.key === 'Escape') {
+    sairDoModoApresentacao();
+    return;
+   }
+   if (evento.altKey || evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
+
+   const alvo = evento.target instanceof Element ? evento.target : null;
+   if (alvo?.closest('select, input, textarea, [contenteditable="true"]')) return;
+   const controle = alvo?.closest('button, a, summary');
+   if (controle && !focus) return;
+
+   if (evento.key === 'ArrowRight') {
+    evento.preventDefault();
+    next();
+   } else if (evento.key === 'ArrowLeft') {
+    evento.preventDefault();
+    prev();
+   } else if (evento.key === ' ' && !encerrando && !controle) {
+    evento.preventDefault();
+    if (step === lesson.frames.length - 1) setStep(0);
+    setPlaying(v => !v);
+   }
+  };
+  window.addEventListener('keydown', aoPressionarTecla);
+  return () => window.removeEventListener('keydown', aoPressionarTecla);
+ }, [active, chapter, step, lesson.frames.length, encerrando, focus]);
+
  if(!active)return <Cover start={start}/>;
- return <div className={'workspace '+(focus?'focus-mode':'')}><header className="topnav"><Logo/><div className="nav-meta"><span>GRUPO 5</span><b>Estrutura de Dados I</b></div><div className="top-actions"><button className="ghost" onClick={voltarACapa}>⌂ Capa</button><button className="ghost" onClick={()=>setFocus(v=>!v)}>{focus?'▣ Sair do modo foco':'▣ Modo apresentação'}</button></div></header>
+ return <div className={'workspace '+(focus?'focus-mode':'')}><header className="topnav"><Logo/><div className="nav-meta"><span>GRUPO 5</span><b>Estrutura de Dados I</b></div><div className="top-actions"><button className="ghost" onClick={voltarACapa}>⌂ Capa</button><button ref={modoRef} className="ghost" onClick={()=>setFocus(true)}>▣ Modo apresentação</button></div></header>
  <div className="layout"><aside className="chapters"><p className="kicker">ROTEIRO TÉCNICO</p>{groups.map(g=><div className="group" key={g}><p>{g}</p>{lessons.map((l,i)=>l.group===g?<button key={l.id} className={chapter===i?'selected':''} onClick={()=>go(i)}><span>{pad(i+1)}</span>{l.title}</button>:null)}</div>)}</aside>
- <main className="stage">
+ <main ref={palcoRef} className="stage" tabIndex={-1}>
  {encerrando ? (
   <EncerramentoFrota
    logo={<Logo/>}
@@ -169,11 +219,29 @@ export default function App(){
  <div className="takeaway"><span>✦ PONTO-CHAVE</span><p>{lesson.summary}</p></div>
  </>}
  </main></div>
- {encerrando ? (
+ {focus ? (
+  <nav className="controls focus-controls" aria-label="Navegação no modo apresentação">
+   <button className="ghost" onClick={sairDoModoApresentacao} title="Sair do modo apresentação (Esc)" aria-keyshortcuts="Escape">
+    Sair do modo
+   </button>
+   <div className="control-group">
+    <button className="ghost" onClick={prev} disabled={chapter === 0 && step === 0} aria-keyshortcuts="ArrowLeft">
+     ← Voltar
+    </button>
+    {encerrando ? (
+     <button className="primary" onClick={voltarAoInicio}>Voltar à capa</button>
+    ) : (
+     <button className="primary" onClick={next} aria-keyshortcuts="ArrowRight">
+      {step === lesson.frames.length - 1 ? 'Próximo capítulo' : 'Próxima etapa'} →
+     </button>
+    )}
+   </div>
+  </nav>
+ ) : encerrando ? (
   <div className="controls">
    <div className="controls-inner">
     <button className="ghost" onClick={prev}>← Voltar à revisão</button>
-    <button className="primary" onClick={() => {go(0); voltarACapa();}}>Voltar à capa</button>
+    <button className="primary" onClick={voltarAoInicio}>Voltar à capa</button>
    </div>
   </div>
  ) : (

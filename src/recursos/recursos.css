@@ -18,6 +18,67 @@
 }
 .ff-recursos > .cover { width: 100%; }
 
+/* O modo apresentação reserva a tela para as etapas e a navegação. */
+.ff-recursos:has(> .workspace.focus-mode) > .ff-utilitarios,
+.workspace.focus-mode .topnav,
+.workspace.focus-mode .lesson-bar select,
+.workspace.focus-mode .lesson-bar > div > p:last-child,
+.workspace.focus-mode .live-label,
+.workspace.focus-mode .step-code,
+.workspace.focus-mode .code-foot {
+  display: none;
+}
+.workspace.focus-mode .stage {
+  padding: clamp(10px, 1vw, 16px);
+}
+.workspace.focus-mode .stage:focus { outline: none; }
+.workspace.focus-mode .lesson-bar h1 { margin: 4px 0 0; }
+.workspace.focus-mode .step-banner {
+  min-height: 0;
+  padding: 8px 12px;
+}
+.workspace.focus-mode .step-text h2 { margin: 0 0 3px; }
+.workspace.focus-mode .takeaway { padding: 8px 12px; }
+.workspace.focus-mode .focus-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 6px clamp(10px, 1.3vw, 20px);
+}
+.workspace.focus-mode .focus-controls button {
+  padding: 7px 10px;
+  font-size: .8125rem;
+}
+.workspace.focus-mode .code-scroll {
+  height: clamp(260px, 52dvh, 500px);
+}
+
+@media (min-width: 901px) {
+  .workspace.focus-mode .stage:has(> .two-panels) {
+    display: grid;
+    grid-template-rows: auto auto minmax(17rem, 1fr) auto;
+    gap: 10px;
+  }
+  .workspace.focus-mode .stage > :is(.lesson-bar, .step-banner, .takeaway) {
+    margin: 0;
+  }
+  .workspace.focus-mode .two-panels { align-items: stretch; }
+  .workspace.focus-mode :is(.code-panel, .visual-panel) {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .workspace.focus-mode .code-scroll,
+  .workspace.focus-mode .visual-body {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+  }
+  .workspace.focus-mode .code-scroll { height: auto; }
+}
+
 .ff-utilitarios {
   flex-shrink: 0;
   background: var(--ff-fundo);
